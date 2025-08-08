@@ -1,11 +1,14 @@
 <?php 
-require_once('utils.php');
-$databaseConnection = new DatabaseConnection($servername, $username, $password, $dbname);
+
+require_once __DIR__ . '/../vendor/autoload.php';
+$config = require_once __DIR__ . '/../config/config.php';
+
+$dbConfig = $config['database'];
+$databaseConnection = new DatabaseConnection($dbConfig['servername'], $dbConfig['username'], $dbConfig['password'], $dbConfig['dbname']);
 
 // Execută un query pentru a obtine toate datele dintr-o tabelt
 $query = "SELECT * FROM vrp_users";  
-$results = $databaseConnection->executeQuery($query); // executeQuery poate primi un al doilea argument ce indica alta baza de date in cazul in care este nevoie
-// exemplu: $databaseConnection->executeQuery($query,"serverTeste") in asa fel poti executa query-ul de mai sus in baza de date a serverului de teste
+$results = $databaseConnection->executeQuery($query);
 
 if (!empty($results)) {
     foreach ($results as $row) {
@@ -20,14 +23,12 @@ if (!empty($results)) {
 }
 
 // Executa un query de inserare
-$query = "INSERT INTO vrp_userss (username, id) VALUES ('nStress', '14444')";
-$result = $databaseConnection->executeQuery($query);
+$query = "INSERT INTO vrp_userss (username, id) VALUES (?, ?)";
+$result = $databaseConnection->executeQuery($query, ['nStress', '14444']);
 
 if ($result) {
     echo "Inserarea a fost realizată cu succes.</br>";
 } else {
     echo "Inserarea a eșuat.</br>";
 }
-
-
 ?>
