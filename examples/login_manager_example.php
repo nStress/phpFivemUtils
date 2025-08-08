@@ -1,9 +1,10 @@
 <?php 
-require_once("utils.php");
 
+require_once __DIR__ . '/../vendor/autoload.php';
+$config = require_once __DIR__ . '/../config/config.php';
 
-// Creare obiect DatabaseConnection
-$db = new DatabaseConnection('localhost', 'username', 'password', 'database');
+$dbConfig = $config['database'];
+$db = new DatabaseConnection($dbConfig['servername'], $dbConfig['username'], $dbConfig['password'], $dbConfig['dbname']);
 
 // Creare obiect LoginManager
 $loginManager = new LoginManager($db);
@@ -34,6 +35,4 @@ $usernames = $loginManager->associateUsernames();
 foreach ($usernames as $username) {
     echo "ID: " . $username['id'] . ", Username (account_panel): " . $username['username'] . ", Username (vrp_users_ids): " . $username['vrp_username'] . "<br>";
 }
-
-
 ?>

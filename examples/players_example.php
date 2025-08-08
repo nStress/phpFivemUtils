@@ -1,10 +1,9 @@
 <?php
-require_once('utils.php');
+require_once __DIR__ . '/../vendor/autoload.php';
+$config = require_once __DIR__ . '/../config/config.php';
 
-$serverIP = 'ip';
-$serverPort = 30120;
-
-$onlinePlayers = new OnlinePlayers($serverIP, $serverPort);
+$serverConfig = $config['server'];
+$onlinePlayers = new OnlinePlayers($serverConfig['ip'], $serverConfig['port']);
 
 // Obtine lista de jucatori
 $players = $onlinePlayers->getPlayers();
@@ -13,7 +12,9 @@ if ($players !== false) {
     echo "Lista de jucatori:</br>";
     foreach ($players as $player) {
         echo "Nume: " . $player['name'] . "</br>";
-        echo "Identificator: " . $player['identifiers'][0] . "</br>";
+        if(isset($player['identifiers'][0])) {
+            echo "Identificator: " . $player['identifiers'][0] . "</br>";
+        }
         echo "-----------------</br>";
     }
 } else {
